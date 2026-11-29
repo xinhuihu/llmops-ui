@@ -120,6 +120,10 @@ export const ssePost = async (
 
   // Initiate a fetch request
   const response = await globalThis.fetch(urlWithPrefix, options as RequestInit)
+  const contentType = response.headers.get('Content-Type') || ''
+  if (contentType.includes('application/json')) {
+    return await response.json()
+  }
   return handleStream(response, onData)
 }
 

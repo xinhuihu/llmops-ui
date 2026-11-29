@@ -7,10 +7,12 @@ import {
 } from '@/hooks/use-dataset'
 import { getDataset } from '@/services/datasets'
 import { uploadImage } from '@/services/upload-file'
+import { useAccountStore } from '@/stores/account'
 import moment from 'moment'
 import type { ValidatedError } from '@arco-design/web-vue'
 
 let updateDatasetID = ''
+const accountStore = useAccountStore()
 const props = defineProps({
   createType: {
     type: String,
@@ -111,7 +113,7 @@ const handleSubmit = async ({ errors }: { errors: Record<string, ValidatedError>
       <!-- UI state with data -->
       <a-col v-for="dataset in datasets" :key="dataset.id" :span="6">
         <div class="relative">
-          <a-card hoverable class="cursor-pointer rounded-lg">
+          <a-card hoverable class="h-full cursor-pointer rounded-lg">
             <!-- Top Knowledge Base Name -->
             <div class="flex items-center gap-3 mb-3">
               <!-- Icon on the left -->
@@ -124,7 +126,7 @@ const handleSubmit = async ({ errors }: { errors: Record<string, ValidatedError>
                       name: 'space-datasets-documents-list',
                       params: { dataset_id: dataset.id },
                     }"
-                    class="text-base text-gray-900 font-bold"
+                    class="text-base text-gray-900 font-bold line-clamp-1 break-all"
                     >{{ dataset.name }}
                   </router-link>
                   <div class="text-xs text-gray-500 line-clamp-1">
@@ -153,7 +155,7 @@ const handleSubmit = async ({ errors }: { errors: Record<string, ValidatedError>
               </div>
             </div>
             <!-- Knowledge base description information -->
-            <div class="leading-[18px] text-gray-500 h-[72px] line-clamp-4 mb-2">
+            <div class="leading-[18px] text-gray-500 h-[72px] line-clamp-4 mb-2 break-all">
               {{ dataset.description }}
             </div>
             <!-- Knowledge base owner information -->
@@ -162,7 +164,7 @@ const handleSubmit = async ({ errors }: { errors: Record<string, ValidatedError>
                 <icon-user />
               </a-avatar>
               <div class="text-xs text-gray-400">
-                Kevin · Recently Edited
+                {{ accountStore.account.name }} · Recently Edited
                 {{ moment(dataset.created_at * 1000).format('MM-DD HH:mm') }}
               </div>
             </div>

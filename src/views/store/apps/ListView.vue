@@ -41,7 +41,7 @@ onMounted(() => {
           <a-avatar :size="32" class="bg-blue-700">
             <icon-common :size="18" />
           </a-avatar>
-          <div class="text-lg font-medium text-gray-900">Agents</div>
+          <div class="text-lg font-medium text-gray-900">Agent Templates</div>
         </div>
       </div>
       <!-- 应用分类+搜索框 -->
@@ -129,8 +129,6 @@ onMounted(() => {
           />
         </a-col>
       </a-row>
-
-
     </div>
   </a-spin>
 </template>

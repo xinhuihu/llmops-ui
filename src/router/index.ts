@@ -24,6 +24,10 @@ const router = createRouter({
           component: () => import('@/views/space/SpaceLayoutView.vue'),
           children: [
             {
+              path: '',
+              redirect: { name: 'space-apps-list' },
+            },
+            {
               path: 'apps',
               name: 'space-apps-list',
               component: () => import('@/views/space/apps/ListView.vue'),
@@ -117,6 +121,11 @@ const router = createRouter({
               component: () => import('@/views/space/apps/AnalysisView.vue'),
             },
           ],
+        },
+        {
+          path: 'space/workflows/:workflow_id',
+          name: 'space-workflows-detail',
+          component: () => import('@/views/space/workflows/DetailView.vue'),
         },
       ],
     },

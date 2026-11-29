@@ -56,6 +56,27 @@ const handleSubmitReviewConfig = async () => {
     handleCancelReviewConfigModal()
   } catch (e) {}
 }
+// Toggle review enable/disable from the header dropdown.
+const handleToggleReviewEnable = async (value: any) => {
+  const enable = Boolean(value)
+  if (enable === reviewConfigForm.value.enable) return
+
+  reviewConfigForm.value.enable = enable
+  await nextTick()
+
+  if (enable) {
+    // Enabling requires keywords plus at least one review target, which the user
+    // has not configured yet. Submitting here would send an empty config that the
+    // backend correctly rejects, so open the settings modal instead of submitting.
+    reviewConfigModalVisible.value = true
+    return
+  }
+
+  // Disabling needs no keywords, so persist immediately.
+  try {
+    await handleSubmitReviewConfig()
+  } catch (e) {}
+}
 // Listen to changes in review_config and synchronize them to the form
 watch(
   () => props.review_config,
@@ -86,22 +107,7 @@ watch(
         <div class="text-gray-700 font-bold">Content Review</div>
       </template>
       <template #extra>
-        <a-dropdown
-          @select="
-            async (value) => {
-              if (Boolean(value) !== reviewConfigForm.enable) {
-                try {
-                  // Override the data of form and ensure the data synchronization
-                  reviewConfigForm.enable = Boolean(value)
-                  await nextTick()
-
-                  // Submit the form and update the data
-                  await handleSubmitReviewConfig()
-                } catch (e) {}
-              }
-            }
-          "
-        >
+        <a-dropdown @select="handleToggleReviewEnable">
           <a-button size="mini" class="rounded-lg flex items-center gap-1 px-1" @click.stop>
             {{ reviewConfigForm.enable ? 'Enable' : 'Disable' }}
             <icon-down />

@@ -14,12 +14,14 @@ import {
 } from '@/models/api-tools'
 import { typeMap } from '@/config'
 import { useRoute } from 'vue-router'
+import { useAccountStore } from '@/stores/account'
 import moment from 'moment/moment'
 import { Message, Modal, Form, type ValidatedError } from '@arco-design/web-vue'
 import {formatJsonString} from '@/utils/jsonFormat'
 
 const providers = reactive<Array<any>>([])
 const route = useRoute()
+const accountStore = useAccountStore()
 const props = defineProps({
   createType: {
     type: String,
@@ -323,7 +325,7 @@ watch(
                   <icon-user />
                 </a-avatar>
                 <div class="text-xs text-gray-400">
-                  Mina·Edit-time:{{ moment(provider.created_at).format('MM-DD HH:mm') }}
+                  {{ accountStore.account.name }} · Recent edits {{ moment(provider.created_at * 1000).format('MM-DD HH:mm') }}
                 </div>
               </div>
             </a-card>

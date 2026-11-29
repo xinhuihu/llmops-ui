@@ -49,13 +49,6 @@ onMounted(async () => {
           </a-avatar>
           <div class="text-lg font-medium text-gray-900">Tools</div>
         </div>
-        <!-- Create button -->
-        <a-button type="primary" class="rounded-lg">
-          <template #icon>
-            <PlusOutlined />
-          </template>
-          Create Plugin
-        </a-button>
       </div>
       <!-- Plugin categories+ search Box -->
       <div class="flex items-center justify-between mb-6">
@@ -118,7 +111,7 @@ onMounted(async () => {
                 <icon-user />
               </a-avatar>
               <div class="text-xs text-gray-400">
-                Kevin·Publish-time:{{ moment(provider.created_at).format('MM-DD HH:mm') }}
+                Published {{ moment(provider.created_at * 1000).format('MM-DD HH:mm') }}
               </div>
             </div>
           </a-card>

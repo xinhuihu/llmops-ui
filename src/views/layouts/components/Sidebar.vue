@@ -43,7 +43,7 @@ const route = useRoute()
     >
       <icon-app-full v-if="route.path.startsWith('/store/apps')" />
       <icon-app v-else />
-      Agent
+      Agent Templates
     </router-link>
     <router-link
       to="/store/tools"

@@ -72,14 +72,15 @@ watch(
           class="rounded-lg"
           @click="createType = 'tool'"
         >
-          Create Plugin
+          Create Tool
         </a-button>
         <a-button
           v-if="route.path.startsWith('/space/workflows')"
           type="primary"
           class="rounded-lg"
+          @click="createType = 'workflow'"
         >
-          Create Workflows
+          Create Workflow
         </a-button>
         <a-button
           v-if="route.path.startsWith('/space/datasets')"
@@ -87,39 +88,23 @@ watch(
           class="rounded-lg"
           @click="createType = 'dataset'"
         >
-          Create dataset
+          Create Knowledge Base
         </a-button>
       </div>
       <!-- Navigation Buttons + Search Box -->
       <div class="flex items-center justify-between mb-6">
         <!-- Left‑side navigation -->
         <nav class="flex items-center gap-6">
-          <router-link
-            to="/space/apps"
-            class="nav-tab"
-            active-class="nav-tab--active"
-          >
+          <router-link to="/space/apps" class="nav-tab" active-class="nav-tab--active">
             Agent
           </router-link>
-          <router-link
-            to="/space/tools"
-            class="nav-tab"
-            active-class="nav-tab--active"
-          >
+          <router-link to="/space/tools" class="nav-tab" active-class="nav-tab--active">
             Tool
           </router-link>
-          <router-link
-            to="/space/workflows"
-            class="nav-tab"
-            active-class="nav-tab--active"
-          >
+          <router-link to="/space/workflows" class="nav-tab" active-class="nav-tab--active">
             Workflow
           </router-link>
-          <router-link
-            to="/space/datasets"
-            class="nav-tab"
-            active-class="nav-tab--active"
-          >
+          <router-link to="/space/datasets" class="nav-tab" active-class="nav-tab--active">
             Knowledge Base
           </router-link>
         </nav>

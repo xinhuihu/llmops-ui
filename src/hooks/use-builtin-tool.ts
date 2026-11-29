@@ -1,5 +1,6 @@
 import { onMounted, reactive, ref } from 'vue'
 import { getBuiltinTool, getBuiltinTools, getCategories } from '@/services/builtin-tools'
+import type { GetBuiltinToolsResponse } from '@/models/builtin-tool'
 
 export const useGetCategories = () => {
   // Define the required data for hooks
@@ -49,7 +50,7 @@ export const useGetBuiltinTool = () => {
 export const useGetBuiltinTools = () => {
   // Define the data required for custom hooks
   const loading = ref(false)
-  const builtin_tools = reactive<Record<string, any>[]>([])
+  const builtin_tools = reactive<GetBuiltinToolsResponse['data']>([])
 
   // Define the data loading function
   const loadBuiltinTools = async () => {
